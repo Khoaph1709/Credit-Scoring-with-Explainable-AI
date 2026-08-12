@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-scoring-xai"
+version = "0.1.0"
+description = "Reproducible credit-risk benchmark with explainable machine learning."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Khoa Pham"}]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "joblib>=1.3,<2.0",
+  "matplotlib>=3.8,<4.0",
+  "numpy>=1.26,<3.0",
+  "pandas>=2.1,<3.0",
+  "pydantic>=2.0,<3.0",
+  "scikit-learn>=1.4,<2.0",
+  "ucimlrepo>=0.0.7,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27,<1.0",
+  "pytest>=8.0,<9.0",
+  "ruff>=0.6,<1.0",
+]
+
+[project.scripts]
+credit-train = "credit_scoring.train:main"
+credit-api = "credit_scoring.app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
